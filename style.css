@@ -1,0 +1,176 @@
+/* --- Base Reset & Variables --- */
+:root {
+    --bg-grad-1: #2d1b69;   /* Deep Purple */
+    --bg-grad-2: #0f051d;   /* Very Dark Purple */
+    --board-bg: rgba(255, 255, 255, 0.05); /* Glassmorphism */
+    --cell-bg: rgba(255, 255, 255, 0.08);
+    --cell-border: rgba(255, 255, 255, 0.15);
+    
+    --x-color: #00f3ff;     /* Neon Cyan */
+    --o-color: #ff00ea;     /* Neon Pink */
+    --accent: #b026ff;      /* Bright Purple */
+    
+    --text-color: #ffffff;
+    --win-glow: rgba(176, 38, 255, 0.6);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; 
+    user-select: none; 
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Purple Gradient Background */
+    background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overscroll-behavior: none; 
+}
+
+/* --- Layout --- */
+.game-container {
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.title {
+    font-size: clamp(2rem, 6vmin, 3rem);
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, var(--x-color), var(--o-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(176, 38, 255, 0.5);
+}
+
+.status {
+    font-size: clamp(1.2rem, 4vmin, 1.5rem);
+    margin-bottom: 20px;
+    font-weight: 600;
+    min-height: 1.5em; 
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.current-player {
+    font-weight: bold;
+}
+
+/* --- Game Board --- */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 90vmin; 
+    height: 90vmin;
+    max-width: 400px;
+    max-height: 400px;
+    gap: 12px;
+    /* Glassmorphism effect */
+    background-color: var(--board-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid var(--cell-border);
+    margin: 0 auto 30px auto;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.cell {
+    background-color: var(--cell-bg);
+    border: 1px solid var(--cell-border);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15vmin; 
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    touch-action: manipulation; 
+}
+
+.cell:active {
+    transform: scale(0.92);
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Neon Glowing Text for X and O */
+.cell.x {
+    color: var(--x-color);
+    text-shadow: 0 0 10px var(--x-color), 0 0 20px var(--x-color);
+}
+
+.cell.o {
+    color: var(--o-color);
+    text-shadow: 0 0 10px var(--o-color), 0 0 20px var(--o-color);
+}
+
+/* Winning cells highlight */
+.cell.win {
+    background-color: rgba(176, 38, 255, 0.2);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px var(--win-glow), inset 0 0 15px var(--win-glow);
+    animation: pulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 15px var(--win-glow), inset 0 0 10px var(--win-glow); }
+    100% { box-shadow: 0 0 30px var(--win-glow), inset 0 0 20px var(--win-glow); }
+}
+
+/* --- Buttons --- */
+.reset-btn, .modal-btn {
+    padding: 14px 28px;
+    font-size: clamp(1rem, 3vmin, 1.2rem);
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #7b2cbf, #3c096c);
+    border: 1px solid var(--accent);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(176, 38, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.reset-btn:active, .modal-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 5px rgba(176, 38, 255, 0.4);
+}
+
+@media (hover: hover) {
+    .reset-btn:hover, .modal-btn:hover {
+        background: linear-gradient(135deg, #9d4edd, #5a189a);
+        box-shadow: 0 6px 20px rgba(176, 38, 255, 0.6);
+    }
+}
+
+/* --- Popup Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 5, 29, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal
